@@ -64,6 +64,18 @@ pub fn cmd_check(
     let mut gate_names: Vec<String> = config.gates.keys().cloned().collect();
 
     if let Some(ref only_list) = only {
+        for selector in only_list {
+            let exists = config.gates.iter().any(|(name, gate)| {
+                selector == name
+                    || gate.validators.iter().any(|v| {
+                        exec::matches_filter(std::slice::from_ref(selector), name, &v.name, &v.tags)
+                    })
+            });
+            if !exists {
+                eprintln!("Unknown --only selector: {selector}");
+                return 2;
+            }
+        }
         gate_names.retain(|g| {
             let gate = &config.gates[g];
             exec::gate_matches_only(only_list, g, &gate.validators)

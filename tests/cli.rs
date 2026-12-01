@@ -317,23 +317,18 @@ fn explicit_missing_config_exits_2() {
 // ─── Nonexistent Gate ─────────────────────────────────────
 
 #[test]
-fn only_nonexistent_name_runs_no_gates() {
-    // --only with a name that doesn't match any gate or validator runs no gates
+fn unknown_only_selector_is_an_error() {
     let toml = minimal_toml("review", &script_validator("lint", "echo PASS"));
     let dir = setup_project(&toml, "hello");
-
-    let output = baton()
-        .args(["check", "--only", "nope", "--no-log"])
-        .current_dir(dir.path())
-        .output()
-        .unwrap();
-
-    // "nope" doesn't match any gate or validator name, so no gates run (exit 0)
-    assert!(output.status.success());
-    let stderr = String::from_utf8_lossy(&output.stderr);
-    assert!(stderr.contains("No gates to run"));
-    // No JSON output on stdout
-    assert!(output.stdout.is_empty());
+    for selector in ["nope", "@missing", "review.missing", "review nope"] {
+        baton()
+            .args(["check", "--only", selector, "--no-log"])
+            .current_dir(dir.path())
+            .assert()
+            .code(2)
+            .stderr(predicate::str::contains("Unknown --only selector"))
+            .stdout(predicate::str::is_empty());
+    }
 }
 
 // ─── Output Formats ──────────────────────────────────────
@@ -2259,24 +2254,6 @@ fn only_and_skip_combined_with_tags() {
     assert_eq!(format["status"], "pass");
     let analyze = history.iter().find(|v| v["name"] == "analyze").unwrap();
     assert_eq!(analyze["status"], "skip");
-}
-
-#[test]
-fn only_tag_no_match_runs_no_gates() {
-    // --only @nonexistent — no gates run, exit 0
-    let toml = minimal_toml("review", &script_validator("lint", "echo PASS"));
-    let dir = setup_project(&toml, "hello");
-
-    let output = baton()
-        .args(["check", "--no-log", "--only", "@nonexistent"])
-        .current_dir(dir.path())
-        .output()
-        .unwrap();
-
-    assert!(output.status.success());
-    let stderr = String::from_utf8_lossy(&output.stderr);
-    assert!(stderr.contains("No gates to run"));
-    assert!(output.stdout.is_empty());
 }
 
 #[test]

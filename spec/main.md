@@ -249,6 +249,10 @@ SPEC-MN-CK-100: exit-code-from-verdict-status
 
 ### Stdin cleanup
 
+SPEC-MN-CK-105: unknown-only-selector-is-an-error
+  Each explicit --only selector must name a configured gate, validator, gate.validator pair, or tag. An unknown selector exits 2 before running checks, even when another selector is valid. A valid selection excluded by --skip may still be empty.
+  test: cli::unknown_only_selector_is_an_error
+
 SPEC-MN-CK-110: stdin-temp-file-removed
   When the artifact was read from stdin, the temp file is removed after the verdict is output. Removal failure is silently ignored.
   test: UNTESTED (cleanup is best-effort)

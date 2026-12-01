@@ -609,7 +609,7 @@ SPEC-EX-PL-001: gates-iterated-after-only-skip-filtering
   tags, and dot-paths pass through to the validator-level filter.
   test: cli::only_tag_filters_gates_in_multi_gate
   test: cli::skip_tag_filters_gates_in_multi_gate
-  test: cli::only_nonexistent_name_runs_no_gates
+  test: cli::unknown_only_selector_is_an_error
 
 SPEC-EX-PL-002: per-invocation-blocking
   If any invocation of a blocking validator fails, the gate stops. Not just one invocation — any.
