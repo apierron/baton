@@ -1,7 +1,7 @@
 # Baton 🪄
 
 [![CI](https://github.com/apierron/baton/actions/workflows/ci.yml/badge.svg)](https://github.com/apierron/baton/actions/workflows/ci.yml)
-[![codecov](https://codecov.io/gh/apierron/baton/branch/master/graph/badge.svg)](https://codecov.io/gh/apierron/baton)
+[![codecov](https://codecov.io/gh/apierron/baton/branch/main/graph/badge.svg)](https://codecov.io/gh/apierron/baton)
 
 ## A tool to predictably validate sloppy work
 
@@ -22,7 +22,7 @@ Like in a relay race, you're only done after you ***pass the baton***.
 ### One-liner (preferred method)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/apierron/baton/master/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/apierron/baton/main/install.sh | bash
 ```
 
 This installs to `~/.local/bin` by default. Set `BATON_INSTALL_DIR` to customize.
@@ -71,7 +71,7 @@ The `uninstall` command will remove the installation it is called from. Run with
 Alternatively, you can use the uninstall script:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/apierron/baton/master/uninstall.sh | bash
+curl -fsSL https://raw.githubusercontent.com/apierron/baton/main/uninstall.sh | bash
 ```
 
 </details>

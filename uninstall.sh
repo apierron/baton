@@ -3,7 +3,7 @@ set -euo pipefail
 
 # Baton uninstaller
 # Discovers all baton installations, lists them, and lets you choose what to remove.
-# Usage: curl -fsSL https://raw.githubusercontent.com/apierron/baton/master/uninstall.sh | bash
+# Usage: curl -fsSL https://raw.githubusercontent.com/apierron/baton/main/uninstall.sh | bash
 
 BINARY="baton"
 

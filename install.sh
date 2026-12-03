@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Baton installer
-# Usage: curl -fsSL https://raw.githubusercontent.com/apierron/baton/master/install.sh | bash
+# Usage: curl -fsSL https://raw.githubusercontent.com/apierron/baton/main/install.sh | bash
 
 REPO="apierron/baton"
 BINARY="baton"

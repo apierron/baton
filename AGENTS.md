@@ -8,9 +8,9 @@ Baton is a command-line tool, written in Rust, that checks work (often an AI age
 
 ## Where it stands (2026-12-02)
 
-- Released: v0.7.2 (GitHub release, 2026-04-02); `install.sh` installs the latest release. `master` is ahead of it by the six merges below.
-- Merged into `master` 2026-12-02 as merge commits, in this order: [apierron/baton#1](https://github.com/apierron/baton/pull/1) (`--diff` from a subdirectory; clippy on Rust 1.99), [apierron/baton#2](https://github.com/apierron/baton/pull/2) (history records the files each check saw), [apierron/baton#3](https://github.com/apierron/baton/pull/3) (fixed run order, no `unwrap` in `run_gate`), [apierron/baton#5](https://github.com/apierron/baton/pull/5) (`history --file`/`--hash` match exactly; `--diff` keeps file names git quotes), [apierron/baton#7](https://github.com/apierron/baton/pull/7) (`check --only <gate>` runs that gate), [apierron/baton#8](https://github.com/apierron/baton/pull/8) (an unknown `--only` selector exits 2).
-- Two pull requests are open, both held after review, both now targeting `master`:
+- Released: v0.7.2 (GitHub release, 2026-04-02); `install.sh` installs the latest release. `main` is ahead of it by the six merges below.
+- Merged into `main` 2026-12-02 as merge commits, in this order: [apierron/baton#1](https://github.com/apierron/baton/pull/1) (`--diff` from a subdirectory; clippy on Rust 1.99), [apierron/baton#2](https://github.com/apierron/baton/pull/2) (history records the files each check saw), [apierron/baton#3](https://github.com/apierron/baton/pull/3) (fixed run order, no `unwrap` in `run_gate`), [apierron/baton#5](https://github.com/apierron/baton/pull/5) (`history --file`/`--hash` match exactly; `--diff` keeps file names git quotes), [apierron/baton#7](https://github.com/apierron/baton/pull/7) (`check --only <gate>` runs that gate), [apierron/baton#8](https://github.com/apierron/baton/pull/8) (an unknown `--only` selector exits 2).
+- Two pull requests are open, both held after review, both now targeting `main`:
   - [apierron/baton#4](https://github.com/apierron/baton/pull/4) `feat/footprint-validator`: a script check that fails a diff larger than the size limit its work item declares. Held: with no `FOOTPRINT_BASE` it compares against `HEAD`, so committed work always passes; and a work-item file kept in the repo counts against its own limit.
   - [apierron/baton#6](https://github.com/apierron/baton/pull/6) `feat/hygiene-validators`: eight one-line checks for the `ci` gate. Held: the commands are POSIX shell, so the `ci` gate would fail on Windows (`cmd /C`); review judged only `cargo fmt --check` and the `dbg!` check worth keeping.
 - GitHub CI does not run `baton check`; it calls cargo directly. Nothing runs the repo's own `baton.toml` automatically.
@@ -18,7 +18,7 @@ Baton is a command-line tool, written in Rust, that checks work (often an AI age
 
 ## Run it, check it
 
-Run on `master` 2026-12-02 with Rust 1.99.1:
+Run on `main` 2026-12-02 with Rust 1.99.1:
 
 ```bash
 cargo build                                 # builds
@@ -37,7 +37,7 @@ CI (`.github/workflows/ci.yml`) runs fmt and clippy on Ubuntu, `cargo test` on s
 
 ## Rules
 
-- Never merge a pull request, push code to `master`, tag, or publish a release: those are the maintainer's. Code changes go on a branch with a pull request. Small doc-only edits to `master` are acceptable.
+- Never merge a pull request, push code to `main`, tag, or publish a release: those are the maintainer's. Code changes go on a branch with a pull request. Small doc-only edits to `main` are acceptable.
 - Never force-push a shared branch. Stacked branches were updated with merge commits, not rebases; keep doing that.
 - Work in this order: edit the spec first (`spec/*.md`, add `SPEC-XX-YY-NNN` assertions marked `UNTESTED`), then write tests and point the spec at them, then write the code. The spec is the authority; if code disagrees with it, fix the code. Format: `docs/SPEC.md`. Find gaps with `grep -r "UNTESTED" spec/`.
 - `cargo fmt --check`, clippy with `-D warnings`, and `cargo test` must pass before a pull request.
@@ -55,11 +55,11 @@ CI (`.github/workflows/ci.yml`) runs fmt and clippy on Ubuntu, `cargo test` on s
 ## Decisions waiting for Aaron
 
 - [apierron/baton#4](https://github.com/apierron/baton/pull/4) and [apierron/baton#6](https://github.com/apierron/baton/pull/6): fix and merge, trim, or close (reasons above).
-- History rows: one row per check (what `master` does since #2) or one per invocation of a check on each file? The spec says both (SPEC-EX-PL-003 and SPEC-HI-ID-004 against SPEC-EX-RG-033 and SPEC-HI-SI-004). Switching later is a code change in `run_gate`, not a data migration.
+- History rows: one row per check (what `main` does since #2) or one per invocation of a check on each file? The spec says both (SPEC-EX-PL-003 and SPEC-HI-ID-004 against SPEC-EX-RG-033 and SPEC-HI-SI-004). Switching later is a code change in `run_gate`, not a data migration.
 
 ## Good next steps
 
-1. Run `baton check` with the repo's own `baton.toml` (`ci` gate) on `master` and record the result here.
+1. Run `baton check` with the repo's own `baton.toml` (`ci` gate) on `main` and record the result here.
 2. Close remaining spec gaps: `grep -r "UNTESTED" spec/` and `bash validators/spec-test-refs-exist.sh`; write the missing tests (spec first). `spec/cli.md` does not yet describe the `--only` gate-name rule (#7) or the unknown-selector error (#8).
 3. Implement a timeout for script checks (listed as not implemented), spec first.
 
