@@ -300,8 +300,8 @@ baton history --limit 10
 # Filter by file
 baton history --file src/main.rs
 
-# Filter by content hash
-baton history --hash sha256:abc123
+# Filter by content hash (the full SHA-256 hex, as `sha256sum` prints it; no `sha256:` prefix)
+baton history --hash 2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae
 
 # Detail for a specific invocation
 baton history --invocation <id>
